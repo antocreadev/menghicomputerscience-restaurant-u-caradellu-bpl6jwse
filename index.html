@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>U Caradellu, paillote corse a Bravone (Linguizzetta)</title>
+  <meta name="description" content="Paillote corse en bord de mer a Bravone. Poisson du jour, pizzas au feu de bois, pates de la nona et grillades, 7j/7 de 12h a 23h."/>
+  <meta name="theme-color" content="#F7F1E6"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#F7F1E6',
+            ink: '#11212D',
+            'ink-2': '#5C6A6F',
+            accent: '#B84A1F',
+            line: '#E4D9C2'
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+          },
+          letterSpacing: {
+            eyebrow: '0.18em'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --bg:#F7F1E6;
+      --ink:#11212D;
+      --ink-2:#5C6A6F;
+      --accent:#B84A1F;
+      --line:#E4D9C2;
+    }
+    html,body{background:var(--bg);color:var(--ink);}
+    body{font-family:'DM Sans',system-ui,sans-serif;font-size:1.05rem;line-height:1.65;-webkit-font-smoothing:antialiased;}
+    .font-display{font-family:'DM Serif Display',serif;letter-spacing:-0.015em;}
+
+    .h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.6rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:-0.02em;}
+    .h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.08;letter-spacing:-0.015em;}
+    .h3{font-family:'DM Sans',sans-serif;font-weight:500;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.25;}
+    .eyebrow{font-family:'DM Sans',sans-serif;font-size:0.82rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:var(--accent);}
+
+    .btn-primary{background:var(--accent);color:var(--bg);border-radius:999px;padding:16px 28px;font-weight:500;transition:background .18s ease, transform .18s ease;}
+    .btn-primary:hover{background:var(--ink);}
+    .btn-ghost{border:1px solid var(--ink);color:var(--ink);border-radius:999px;padding:15px 28px;font-weight:500;transition:background .18s ease, color .18s ease;}
+    .btn-ghost:hover{background:var(--ink);color:var(--bg);}
+
+    .nav-link{position:relative;padding:6px 0;}
+    .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease;}
+    .nav-link:hover::after{transform:scaleX(1);}
+
+    #site-nav{transition:background-color .32s ease, backdrop-filter .32s ease, border-color .32s ease;}
+    #site-nav.is-scrolled{background:rgba(247,241,230,0.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+
+    .marquee-track{display:flex;gap:2.5rem;white-space:nowrap;width:max-content;animation:marquee 28s linear infinite;}
+    .marquee-wrap:hover .marquee-track{animation-play-state:paused;}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .dot{color:var(--accent);font-weight:700;}
+
+    [data-reveal]{opacity:0;transform:translateY(24px);}
+
+    .card-sig{border:1px solid var(--line);background:#FBF6EC;border-radius:20px;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;}
+    .card-sig:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(17,33,45,.18);border-color:#d7c9ac;}
+
+    .frame-offset{position:relative;}
+    .frame-offset::after{content:"";position:absolute;inset:0;transform:translate(10px,10px);border:1px solid var(--line);border-radius:20px;pointer-events:none;z-index:-1;}
+
+    .gallery-item{overflow:hidden;border-radius:16px;position:relative;background:var(--line);}
+    .gallery-item img{transition:transform .5s ease;}
+    .gallery-item:hover img{transform:scale(1.03);}
+    .gallery-item .overlay{position:absolute;inset:0;background:rgba(17,33,45,.08);opacity:0;transition:opacity .3s ease;}
+    .gallery-item:hover .overlay{opacity:1;}
+    .gallery-item .caption{position:absolute;left:12px;bottom:12px;right:12px;color:#fff;font-size:.78rem;letter-spacing:.06em;opacity:0;transform:translateY(6px);transition:opacity .18s ease, transform .18s ease;}
+    .gallery-item:hover .caption{opacity:1;transform:translateY(0);}
+
+    .map-frame{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+    .map-frame iframe{display:block;width:100%;height:100%;min-height:360px;border:0;}
+
+    .hours-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(184,74,31,.12);color:var(--accent);font-size:.78rem;font-weight:500;letter-spacing:.06em;}
+    .hours-pill::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 4px rgba(184,74,31,.14);}
+
+    .hero-tag{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -30px rgba(17,33,45,.35);}
+
+    .divider{height:1px;background:var(--line);}
+
+    .underline-accent{position:relative;display:inline-block;}
+    .underline-accent::after{content:"";position:absolute;left:0;right:0;bottom:8%;height:8%;background:var(--accent);opacity:.9;z-index:-1;}
+
+    .quote-rot{position:relative;min-height:5.5rem;}
+    .quote-slide{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;}
+    .quote-slide.is-active{opacity:1;}
+
+    @media (prefers-reduced-motion: reduce){
+      .marquee-track{animation:none;}
+      [data-reveal]{opacity:1;transform:none;}
+    }
+
+    .brand-xxl{font-family:'DM Serif Display',serif;font-size:clamp(4rem,14vw,9rem);line-height:.95;letter-spacing:-0.03em;}
+
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.78rem;letter-spacing:.06em;font-weight:500;color:var(--ink-2);}
+    .chip .bullet{width:6px;height:6px;border-radius:999px;background:var(--accent);}
+
+    a{color:inherit;}
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== NAV ==================== -->
+  <nav id="site-nav" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between">
+      <a href="#hero" class="font-display text-[1.5rem] md:text-[1.75rem] tracking-tight">U Caradellu</a>
+      <div class="hidden md:flex items-center gap-8 text-[0.95rem] text-ink">
+        <a href="#histoire" class="nav-link">Maison</a>
+        <a href="#signature" class="nav-link">Cuisine</a>
+        <a href="#galerie" class="nav-link">Galerie</a>
+        <a href="#infos" class="nav-link">Infos</a>
+      </div>
+      <a href="tel:+33495590285" class="hidden sm:inline-flex items-center gap-2 text-sm md:text-[0.95rem] border border-ink rounded-full px-4 py-2 hover:bg-ink hover:text-bg transition-colors">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-accent"></span>
+        <span>04 95 59 02 85</span>
+      </a>
+      <a href="tel:+33495590285" class="sm:hidden text-sm border border-ink rounded-full px-3 py-1.5">Appeler</a>
+    </div>
+  </nav>
+
+  <main class="pt-16 md:pt-20">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="relative">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-10 md:pt-20 pb-16 md:pb-28 grid md:grid-cols-[1.15fr_1fr] gap-10 md:gap-16 items-center">
+        <div class="order-2 md:order-1">
+          <p class="eyebrow" data-reveal>Paillote corse . Bravone</p>
+          <h1 class="h1 mt-5" data-reveal>
+            Face a la mer,<br/>
+            la Corse se partage<br/>
+            <em class="italic font-normal">a table.</em>
+          </h1>
+          <p class="mt-6 md:mt-8 text-[1.05rem] md:text-[1.15rem] text-ink-2 max-w-[52ch]" data-reveal>
+            Paillote familiale en bord de plage a Bravone, sur la cote orientale corse. Poisson du jour, pizzas au feu de bois de Rocco, pates fraiches de la nona et grillades au charbon, servis 7j/7 de 12h a 23h, toute l'annee.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+            <a href="tel:+33495590285" class="btn-primary inline-flex items-center gap-2">
+              Reserver une table
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#signature" class="btn-ghost inline-flex items-center gap-2">Decouvrir la carte</a>
+          </div>
+          <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
+            <span class="chip"><span class="bullet"></span>4.6 sur 1 200 avis Google</span>
+            <span class="chip"><span class="bullet"></span>#1 Tripadvisor Linguizzetta</span>
+            <span class="chip"><span class="bullet"></span>Ouvert 7j/7</span>
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2 relative">
+          <div class="relative overflow-hidden rounded-[22px] aspect-[4/5] md:aspect-[3/4] bg-line">
+            <img id="hero-image"
+                 src="./assets/images/hero-caradellu-thumbnail.jpg"
+                 alt="U Caradellu, vue de la paillote en bord de mer a Bravone"
+                 loading="eager" fetchpriority="high"
+                 class="w-full h-full object-cover will-change-transform"/>
+          </div>
+          <div class="hero-tag hidden sm:flex absolute -bottom-6 -right-3 md:-right-6 px-4 py-3 items-center gap-3 max-w-[280px]">
+            <span class="hours-pill">Ouvert aujourd'hui</span>
+            <p class="text-[0.82rem] leading-snug text-ink-2">Tous les jours, 12h00 a 23h00, bord de mer de Bravone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <section id="marquee" aria-hidden="true" class="marquee-wrap border-y border-line bg-[#FBF6EC] overflow-hidden">
+      <div class="py-5">
+        <div class="marquee-track font-display text-[1.6rem] md:text-[2.1rem] text-ink">
+          <span class="px-6">Paillote corse</span><span class="dot">&bull;</span>
+          <span class="px-6">Poisson du jour</span><span class="dot">&bull;</span>
+          <span class="px-6">Pates de <em class="italic">la nona</em></span><span class="dot">&bull;</span>
+          <span class="px-6">Pizza au feu de bois</span><span class="dot">&bull;</span>
+          <span class="px-6">Grill charbon</span><span class="dot">&bull;</span>
+          <span class="px-6">Bravone 20230</span><span class="dot">&bull;</span>
+          <span class="px-6">Ouvert 7j/7</span><span class="dot">&bull;</span>
+          <span class="px-6">#1 Tripadvisor Linguizzetta</span><span class="dot">&bull;</span>
+
+          <span class="px-6" aria-hidden="true">Paillote corse</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Poisson du jour</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Pates de <em class="italic">la nona</em></span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Pizza au feu de bois</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Grill charbon</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Bravone 20230</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">Ouvert 7j/7</span><span class="dot" aria-hidden="true">&bull;</span>
+          <span class="px-6" aria-hidden="true">#1 Tripadvisor Linguizzetta</span><span class="dot" aria-hidden="true">&bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTOIRE ==================== -->
+    <section id="histoire" class="scroll-mt-24">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-32 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+        <div>
+          <p class="eyebrow" data-reveal>Notre maison</p>
+          <h2 class="h2 mt-4" data-reveal>Une <em class="italic">paillote</em> en famille, depuis le bord de mer.</h2>
+          <div class="mt-6 space-y-5 text-ink-2 max-w-[56ch]" data-reveal>
+            <p>
+              Au lieu-dit Bravone, sur la cote orientale corse, <em class="italic">u caradellu</em> est d'abord une histoire de famille. La grande terrasse couverte face a la mer, le parking a l'ombre des pins, l'odeur du feu de bois quand la nuit tombe. Une paillote corse comme on n'en trouve presque plus, ouverte toute l'annee.
+            </p>
+            <p>
+              Dans la cuisine, <em class="italic">la nona</em> petrit ses pates a la main chaque matin. Dehors, Rocco veille sur le four a bois et ses pizzas. Le poisson arrive du jour, le grill tourne au charbon, la carte se lit comme une table d'amis : generosite corse, simplicite mediterraneenne, accueil chaleureux.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+            <span class="chip"><span class="bullet"></span>Lieu-dit Bravone, 20230 Linguizzetta</span>
+            <span class="chip"><span class="bullet"></span>Grand parking</span>
+          </div>
+        </div>
+        <div class="relative" data-reveal>
+          <div class="frame-offset relative aspect-[3/4] overflow-hidden rounded-[22px] bg-line">
+            <img src="./assets/images/design-caradellu.jpg"
+                 alt="Ambiance interieure et terrasse de U Caradellu"
+                 loading="lazy" class="w-full h-full object-cover"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIGNATURE ==================== -->
+    <section id="signature" class="scroll-mt-24 bg-[#FBF6EC] border-y border-line">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <p class="eyebrow" data-reveal>Notre cuisine</p>
+            <h2 class="h2 mt-4 max-w-[20ch]" data-reveal>Trois signatures, une seule <em class="italic">generosite</em>.</h2>
+          </div>
+          <p class="text-ink-2 max-w-[40ch]" data-reveal>
+            Du poisson frais du matin a la pizza sortie du four, tout se prepare ici, avec le temps qu'il faut.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+          <article class="card-sig" data-reveal>
+            <div class="aspect-square overflow-hidden bg-line">
+              <img src="./assets/images/fruits-mer-caradellu.jpg"
+                   alt="Plateau de fruits de mer et poisson du jour"
+                   loading="lazy" class="w-full h-full object-cover" style="object-position:center 45%"/>
+            </div>
+            <div class="p-6 md:p-7">
+              <span class="eyebrow">01 . Bord de mer</span>
+              <h3 class="h3 mt-3 font-display text-[1.5rem] leading-[1.1]">Poisson et fruits de mer du jour</h3>
+              <p class="mt-3 text-ink-2 text-[0.98rem]">Arrivages frais, calamars grilles au sesame, plateaux genereux a partager. Le parfum iode de la cote orientale, servi simplement, sans fioriture.</p>
+            </div>
+          </article>
+
+          <article class="card-sig" data-reveal>
+            <div class="aspect-square overflow-hidden bg-line">
+              <img src="./assets/images/tripadvisor-caradellu-1.jpg"
+                   alt="Pizza cuite au feu de bois par Rocco"
+                   loading="lazy" class="w-full h-full object-cover"/>
+            </div>
+            <div class="p-6 md:p-7">
+              <span class="eyebrow">02 . Feu de bois</span>
+              <h3 class="h3 mt-3 font-display text-[1.5rem] leading-[1.1]">Pizza au feu de bois par Rocco</h3>
+              <p class="mt-3 text-ink-2 text-[0.98rem]">Pate de caractere, produits choisis, cuisson au feu de bois. Rocco, pizzaiolo legendaire de la maison, signe chaque four de son sourire et de sa precision.</p>
+            </div>
+          </article>
+
+          <article class="card-sig" data-reveal>
+            <div class="aspect-square overflow-hidden bg-line">
+              <img src="./assets/images/repas-caradellu.jpg"
+                   alt="Pates fraiches et grillades servies en terrasse"
+                   loading="lazy" class="w-full h-full object-cover" style="object-position:center 55%"/>
+            </div>
+            <div class="p-6 md:p-7">
+              <span class="eyebrow">03 . Fait maison</span>
+              <h3 class="h3 mt-3 font-display text-[1.5rem] leading-[1.1]">Pates fraiches de <em class="italic">la nona</em></h3>
+              <p class="mt-3 text-ink-2 text-[0.98rem]">Pates petries le matin, grillades au charbon, specialites corses. La recette de famille transmise par la nona, servie avec la chaleur d'une table de maison.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERIE ==================== -->
+    <section id="galerie" class="scroll-mt-24">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
+          <div>
+            <p class="eyebrow" data-reveal>Photos</p>
+            <h2 class="h2 mt-4" data-reveal>La maison en <em class="italic">images</em>.</h2>
+          </div>
+          <p class="text-ink-2 max-w-[40ch]" data-reveal>Quelques instants glanes en terrasse et en cuisine, entre deux services.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-3 md:gap-4">
+          <div class="gallery-item md:col-span-5 aspect-[4/5]" data-reveal>
+            <img src="./assets/images/hero-caradellu-premiere.jpg" alt="Facade et entree de la paillote cote parking" loading="lazy" class="w-full h-full object-cover"/>
+            <div class="overlay"></div>
+            <span class="caption">Facade et entree</span>
+          </div>
+          <div class="gallery-item md:col-span-7 aspect-[4/5] md:aspect-[4/3]" data-reveal>
+            <img src="./assets/images/tripadvisor-caradellu-2.jpg" alt="Terrasse couverte de U Caradellu en service" loading="lazy" class="w-full h-full object-cover"/>
+            <div class="overlay"></div>
+            <span class="caption">Terrasse en service</span>
+          </div>
+          <div class="gallery-item md:col-span-4 aspect-square" data-reveal>
+            <img src="./assets/images/tripadvisor-caradellu-3.jpg" alt="Detail service et convivialite a table" loading="lazy" class="w-full h-full object-cover"/>
+            <div class="overlay"></div>
+            <span class="caption">Tablee conviviale</span>
+          </div>
+          <div class="gallery-item md:col-span-4 aspect-square" data-reveal>
+            <img src="./assets/images/dessert-caradellu.jpg" alt="Dessert maison, profiteroles" loading="lazy" class="w-full h-full object-cover"/>
+            <div class="overlay"></div>
+            <span class="caption">Dessert maison</span>
+          </div>
+          <div class="gallery-item md:col-span-4 aspect-square md:aspect-[4/5]" data-reveal>
+            <img src="./assets/images/fruits-mer-caradellu.jpg" alt="Assiette poisson et fruits de mer frais" loading="lazy" class="w-full h-full object-cover" style="object-position:center 30%"/>
+            <div class="overlay"></div>
+            <span class="caption">Poisson et fruits de mer</span>
+          </div>
+          <div class="gallery-item col-span-2 md:col-span-12 aspect-[16/9] md:aspect-[21/8]" data-reveal>
+            <img src="./assets/images/repas-caradellu.jpg" alt="Tablee de plats varies servis ensemble" loading="lazy" class="w-full h-full object-cover" style="object-position:center 40%"/>
+            <div class="overlay"></div>
+            <span class="caption">Autour d'une meme table</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROOF ==================== -->
+    <section id="proof" class="bg-[#F2E9D3] border-y border-line">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-16 md:py-20">
+        <div class="grid md:grid-cols-3 gap-10 md:gap-14 items-start">
+          <div data-reveal>
+            <p class="eyebrow">Avis Google</p>
+            <p class="font-display mt-3 text-[4rem] md:text-[5rem] leading-none">4.6<span class="text-ink-2 text-[1.8rem] align-top">/5</span></p>
+            <p class="text-ink-2 mt-2">sur <strong class="text-ink">1 200 avis</strong> Google laisses par les clients de la maison.</p>
+          </div>
+
+          <div data-reveal>
+            <p class="eyebrow">Tripadvisor</p>
+            <p class="font-display mt-3 text-[4rem] md:text-[5rem] leading-none">#1</p>
+            <p class="text-ink-2 mt-2">sur <strong class="text-ink">16 restaurants</strong> a Linguizzetta, selon les voyageurs Tripadvisor.</p>
+          </div>
+
+          <div data-reveal>
+            <p class="eyebrow">Ils en parlent</p>
+            <div class="quote-rot mt-3 font-display text-[1.35rem] md:text-[1.55rem] leading-[1.25] text-ink">
+              <p class="quote-slide is-active">&laquo; Soiree inoubliable. Personnel courtois, anime par le legendaire pizzaiolo Rocco. &raquo;</p>
+              <p class="quote-slide">&laquo; Les pates fraiches de <em class="italic">la nona</em> sont un delice, toujours bien recus avec le sourire. &raquo;</p>
+              <p class="quote-slide">&laquo; La pizza Caradellu est savoureuse, les calamars grilles au sesame sont tendres. &raquo;</p>
+            </div>
+            <p class="text-ink-2 text-[0.9rem] mt-3">Extraits d'avis clients Tripadvisor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INFOS ==================== -->
+    <section id="infos" class="scroll-mt-24">
+      <div class="max-w-[1400px] mx-auto px-5 md:px-10 py-20 md:py-28 grid md:grid-cols-[1fr_1.1fr] gap-10 md:gap-16">
+
+        <div>
+          <p class="eyebrow" data-reveal>Nous trouver</p>
+          <h2 class="h2 mt-4" data-reveal>Lieu-dit Bravone,<br/><em class="italic">cote orientale.</em></h2>
+
+          <div class="mt-8 space-y-6" data-reveal>
+            <div class="p-6 rounded-[20px] border border-line bg-[#FBF6EC]">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <p class="eyebrow">Horaires</p>
+                <span class="hours-pill">Ouvert aujourd'hui</span>
+              </div>
+              <ul class="space-y-2 text-[0.98rem]">
+                <li class="flex items-baseline justify-between gap-4"><span class="text-ink">Lundi au dimanche</span><span class="text-ink-2 tabular-nums">12h00 . 23h00</span></li>
+                <li class="flex items-baseline justify-between gap-4"><span class="text-ink">Toute l'annee</span><span class="text-ink-2">7 jours sur 7</span></li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-[20px] border border-line bg-[#FBF6EC]">
+              <p class="eyebrow">Adresse</p>
+              <p class="mt-3 text-[1.05rem]">Lieu-dit Bravone<br/>20230 Linguizzetta, Haute-Corse</p>
+              <p class="mt-3 text-ink-2 text-[0.95rem]">Bord de la RN198, grand parking, acces direct plage de Bravone.</p>
+            </div>
+
+            <div class="p-6 rounded-[20px] border border-line bg-[#FBF6EC]">
+              <p class="eyebrow">Reservations</p>
+              <a href="tel:+33495590285" class="mt-3 inline-flex items-center gap-3 font-display text-[1.75rem] md:text-[2rem] leading-none">
+                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                04 95 59 02 85
+              </a>
+              <p class="mt-3 text-ink-2 text-[0.95rem]">Reservation conseillee en saison. La maison vous repond directement, 7j/7.</p>
+            </div>
+
+            <div class="pt-2">
+              <a href="tel:+33495590285" class="btn-primary inline-flex items-center gap-2">
+                Reserver une table
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame aspect-[4/3] md:aspect-auto md:min-h-[520px]" data-reveal>
+          <iframe
+            title="Plan d'acces U Caradellu a Bravone"
+            src="https://maps.google.com/maps?q=42.2090695,9.5345819&z=15&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-line bg-[#FBF6EC]">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-10 pt-16 md:pt-24 pb-10">
+      <div class="brand-xxl">U <span class="underline-accent">Caradellu</span></div>
+
+      <div class="mt-10 md:mt-14 grid md:grid-cols-3 gap-8 md:gap-12 border-t border-line pt-10">
+        <div>
+          <p class="eyebrow">Adresse</p>
+          <p class="mt-3 text-ink-2">Lieu-dit Bravone<br/>20230 Linguizzetta</p>
+        </div>
+        <div>
+          <p class="eyebrow">Contact</p>
+          <p class="mt-3"><a href="tel:+33495590285" class="hover:text-accent transition-colors">04 95 59 02 85</a></p>
+          <p class="text-ink-2 text-[0.9rem] mt-1">Reservations 7j/7</p>
+        </div>
+        <div>
+          <p class="eyebrow">Horaires</p>
+          <p class="mt-3 text-ink-2">Tous les jours, 12h00 a 23h00, toute l'annee.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-line flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-[0.85rem] text-ink-2">
+        <p>&copy; <span id="year">2026</span> U Caradellu. Lieu-dit Bravone, Linguizzetta.</p>
+        <p>Site realise avec soin par Menghi Computer Science.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JS ==================== -->
+  <script type="module">
+    import { animate, inView, scroll } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+    import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm';
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Smooth scroll
+    if (!prefersReduced) {
+      const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    // Scroll reveals (stagger by proximity within a common parent)
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    revealEls.forEach((el, i) => {
+      inView(el, () => {
+        animate(el,
+          { opacity: [0, 1], transform: ['translateY(24px)', 'translateY(0)'] },
+          { duration: 0.9, easing: [0.22, 0.61, 0.36, 1], delay: (i % 6) * 0.06 }
+        );
+      }, { margin: '0px 0px -10% 0px' });
+    });
+
+    // Hero parallax (desktop only)
+    const heroImg = document.querySelector('#hero-image');
+    if (heroImg && !prefersReduced && window.matchMedia('(min-width: 768px)').matches) {
+      scroll(
+        animate(heroImg, { transform: ['translateY(0%)', 'translateY(-8%)'] }),
+        { target: heroImg, offset: ['start end', 'end start'] }
+      );
+    }
+
+    // Nav blur on scroll
+    const nav = document.getElementById('site-nav');
+    const onScroll = () => {
+      if (window.scrollY > 40) nav.classList.add('is-scrolled');
+      else nav.classList.remove('is-scrolled');
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Proof rotating quote
+    const slides = document.querySelectorAll('.quote-slide');
+    if (slides.length) {
+      let idx = 0;
+      let timer = setInterval(next, 6000);
+      function next(){
+        slides[idx].classList.remove('is-active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('is-active');
+      }
+      const wrap = document.querySelector('.quote-rot');
+      wrap.addEventListener('mouseenter', () => clearInterval(timer));
+      wrap.addEventListener('mouseleave', () => { timer = setInterval(next, 6000); });
+    }
+
+    // Current year
+    const y = document.getElementById('year');
+    if (y) y.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
